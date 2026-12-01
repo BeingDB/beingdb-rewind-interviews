@@ -3,10 +3,13 @@
 Facts about British and international video artists, their works,
 exhibitions and collaborators, taken from the
 [REWIND](https://rewind.ac.uk/) archive of artists' interviews, in
-[BeingDB](https://github.com/beingdb/beingdb) format.
+[BeingDB](https://github.com/beingdb/beingdb) format. It is a showcase of
+BeingDB on a large, real research dataset.
 
-**[Query the facts in your browser](https://beingdb.github.io/beingdb-rewind-interviews/)**,
-with nothing to install.
+**[Query the facts in your browser](https://beingdb.github.io/beingdb-rewind-interviews/)**
+or **[ask the REWIND chatbot](https://beingdb.github.io/beingdb-webllm/)**,
+with nothing to install. To make a chatbot over your own facts, start from the
+[BeingDB chatbot template](https://github.com/beingdb/beingdb-chatbot-template).
 
 > **About the data.** The facts were extracted automatically from the
 > interview transcripts. They are a research dataset, not verified catalogue
@@ -39,28 +42,24 @@ predicate. BeingDB shows both when you browse the predicates.
 
 ## Query the facts
 
-- **In the browser:** <https://beingdb.github.io/beingdb-rewind-interviews/>.
-  Use the example queries, or click **Predicates** to see what you can ask
-  about. The [BeingDB tutorial](https://beingdb.github.io/beingdb-wasm/tutorial/)
-  teaches the query language on this dataset.
-- **With BeingDB:**
+<https://beingdb.github.io/beingdb-rewind-interviews/> runs queries in your
+browser. Use the example queries, or click **Predicates** to see what you can
+ask about. The [BeingDB tutorial](https://beingdb.github.io/beingdb-wasm/tutorial/)
+teaches the query language on this dataset, for example:
 
-  ```bash
-  beingdb clone https://github.com/beingdb/beingdb-rewind-interviews.git --git ./git_store
-  beingdb compile --git ./git_store --pack ./pack_store
-  beingdb repl --pack ./pack_store
-  ```
+```text
+find Work, Medium
+where
+  created_by(Work, kevin_atherton)
+  uses_medium(Work, Medium)
+```
 
-  then, for example:
+## Maintaining this dataset
 
-  ```text
-  find Work, Medium
-  where
-    created_by(Work, kevin_atherton)
-    uses_medium(Work, Medium)
-  ```
+The rest of this README is for the dataset's maintainers. You don't need any
+of it to use the facts.
 
-## Edit the facts
+### Edit the facts
 
 Edit the files in `predicates/` directly:
 
@@ -108,7 +107,7 @@ To merge two atoms for the same thing, run
 different interviews, to that interview's `idOverrides` in
 `config/interviews.json`) so future extractions use the same atom.
 
-## Build a new output
+### Build a new output
 
 After editing, rebuild the browser site and commit it with your changes.
 This needs [BeingDB](https://github.com/beingdb/beingdb/blob/main/docs/installation.md)
