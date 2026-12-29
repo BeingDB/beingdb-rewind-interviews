@@ -6,26 +6,22 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22.7"
+    "node": ">=22"
   },
   "scripts": {
     "build": "tsc -p .",
-    "build-dataset": "node scripts/dataset.mjs build",
-    "check-dataset": "node scripts/dataset.mjs check",
     "extract": "tsx src/index.ts",
     "reconcile": "tsx src/reconcile.ts",
     "fix-types": "tsx src/fix-types.ts",
     "consolidate": "tsx src/consolidate.ts",
     "declarations": "tsx src/apply-declarations.ts",
     "show-prompt": "tsx src/show-prompt.ts",
-    "test": "node --import tsx --test 'test/unit/**/*.test.{ts,mjs}'",
+    "test": "node --import tsx --test 'test/unit/**/*.test.ts'",
     "test:integration": "node --import tsx --test 'test/integration/**/*.test.ts'",
     "validate": "node scripts/validate.mjs",
-    "build-site": "node scripts/build-site.mjs",
     "lint": "tsx src/lint.ts"
   },
   "dependencies": {
-    "beingdb-wasm": "https://github.com/beingdb/beingdb-wasm/releases/download/v0.6.0/beingdb-wasm-0.6.0.tgz",
     "openai": "^4.77.0",
     "pdf-parse": "^1.1.1"
   },

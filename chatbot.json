@@ -1,0 +1,62 @@
+{
+  "title": "Rewind interview chatbot",
+  "tagline": "Ask about the artists, works and people in the REWIND video art interviews",
+  "topic": "REWIND, an archive of interviews with British and international video artists: the artists, their works and when they were made, exhibitions and venues, collaborators, funders, broadcasters, education and employment",
+  "greeting": "Hi! I'm the Rewind interview chatbot. Ask me about the artists interviewed for REWIND, their works, collaborators, funders and more.",
+  "placeholder": "Ask a question about the REWIND interviews…",
+  "suggestions": [
+    "Which works did Judith Goddard create?",
+    "Who funded Peter Donebauer?",
+    "Where was Elsa Stansfield educated?",
+    "Where did Kevin Atherton perform?",
+    "Who was employed by the BBC?",
+    "Who made the soundtrack for Cultural Quarter?",
+    "Who collaborated with Delia Derbyshire?",
+    "Which works are in the collection of the Stedelijk Museum Amsterdam?",
+    "Which works were created before 1975, and in what year?",
+    "Which works were shown at a festival, and which festival?",
+    "How many works did George Barber create?",
+    "Which artist created the most works?"
+  ],
+  "terms": {
+    "kinds": "people, works, places and organisations",
+    "names": "Peter Donebauer -> peter_donebauer, the Tate -> tate",
+    "pattern": "created_by(Work, Person)",
+    "item": "Work",
+    "group": "Artist",
+    "amount": "duration_minutes(Work, Minutes)",
+    "limit": "artists with more than five works"
+  },
+  "examples": [
+    { "question": "Which works were made at Oval House?", "query": "find Work\nwhere\n  made_at(Work, oval_house)" },
+    { "question": "Who created Mandala?", "query": "find Person\nwhere\n  created_by(mandala, Person)" },
+    { "question": "What did Anna Ridley produce?", "query": "find Work\nwhere\n  produced_by(Work, anna_ridley)" },
+    {
+      "question": "Which works were created from 1968 to 1972?",
+      "query": "find Work, Year\nwhere\n  year_created(Work, Year)\n  Year between @1968 and @1972"
+    },
+    {
+      "question": "List David Critchley's works with their year, newest first.",
+      "query": "find Work, Year\nwhere\n  created_by(Work, david_critchley)\n  year_created(Work, Year)\norder by Year descending"
+    },
+    {
+      "question": "Which works by Kevin Atherton have never been exhibited?",
+      "query": "find Work\nwhere\n  created_by(Work, kevin_atherton)\n  not\n    exhibited_at(Work, _)"
+    },
+    { "question": "How many works did David Hall create?", "query": "find count(Work)\nwhere\n  created_by(Work, david_hall)" },
+    { "question": "How many people were employed by Saint Martins?", "query": "find count(Person)\nwhere\n  employed_by(Person, saint_martins)" },
+    { "question": "How many collaborators did each person have?", "query": "find Person, count(Other)\nwhere\n  collaborated_with(Person, Other)" },
+    {
+      "question": "When did David Critchley make his first work?",
+      "query": "find min(Year)\nwhere\n  created_by(Work, david_critchley)\n  year_created(Work, Year)"
+    },
+    { "question": "Who ran a cinema?", "query": "find Person, Activity\nwhere\n  ran(Person, Activity)\n  Activity contains \"cinema\"" },
+    {
+      "question": "Who studied at a college?",
+      "query": "find Person, Institution\nwhere\n  educated_at(Person, Institution)\n  Institution contains \"college\""
+    },
+    { "question": "What price did Tape Tape sell for?", "unsupported": "No predicate records prices." },
+    { "question": "Where does Kevin Atherton live now?", "unsupported": "No predicate records where people live." },
+    { "question": "How many years passed between David Hall's first and last works?", "unsupported": "Queries cannot do arithmetic." }
+  ]
+}

@@ -6,10 +6,11 @@ exhibitions and collaborators, taken from the
 [BeingDB](https://github.com/beingdb/beingdb) format. It is a showcase of
 BeingDB on a large, real research dataset.
 
-**[Query the facts in your browser](https://beingdb.github.io/beingdb-rewind-interviews/)**
-or **[ask the REWIND chatbot](https://beingdb.github.io/beingdb-webllm/)**,
-with nothing to install. To make a chatbot over your own facts, start from the
-[BeingDB chatbot template](https://github.com/beingdb/beingdb-chatbot-template).
+**[Ask the REWIND chatbot](https://beingdb.github.io/beingdb-rewind-interviews/)**
+or **[query the facts yourself](https://beingdb.github.io/beingdb-rewind-interviews/explorer/)**,
+in your browser, with nothing to install. To make a chatbot over your own facts, see
+[beingdb-chatbot](https://github.com/beingdb/beingdb-chatbot#make-your-own-chatbot);
+this repository is its example.
 
 > **About the data.** The facts were extracted automatically from the
 > interview transcripts. They are a research dataset, not verified catalogue
@@ -24,8 +25,8 @@ predicates/          the facts: one file per predicate (114 files)
 dataset.json         the dataset's id, version, title, licence and attribution
 config/predicate-declarations.json   argument roles and descriptions for each predicate
 metadata/evidence/   the interview quote behind each fact, per artist
-site/beingdb.json    the browser site's title, description and example queries
-docs/                the browser site (built, served by GitHub Pages)
+chatbot.json         the chatbot's title, topic, suggestions and worked examples
+explorer.json        the explorer's title, description and example queries
 ```
 
 Each file in `predicates/` holds every fact for one predicate, for example
@@ -108,70 +109,28 @@ To merge two atoms for the same thing, run
 different interviews, to that interview's `idOverrides` in
 `config/interviews.json`) so future extractions use the same atom.
 
-### Build a new output
+### Publish
 
-After editing, rebuild the browser site and commit it with your changes.
-This needs [BeingDB](https://github.com/beingdb/beingdb/blob/main/docs/installation.md)
-installed, and [BeingDB WASM](https://github.com/beingdb/beingdb-wasm)
-cloned next to this repository:
+Every push to `main` rebuilds and publishes the site: the chatbot at
+<https://beingdb.github.io/beingdb-rewind-interviews/> and the explorer at
+[`explorer/`](https://beingdb.github.io/beingdb-rewind-interviews/explorer/).
+[`.github/workflows/publish.yml`](.github/workflows/publish.yml) does this with
+[beingdb-chatbot](https://github.com/beingdb/beingdb-chatbot)'s shared workflow; the
+version named in it selects the chatbot and BeingDB versions. Pull requests only
+build and check.
 
-```bash
-git clone https://github.com/beingdb/beingdb-wasm.git ../beingdb-wasm   # once
+The build fails, leaving the published site as it was, if a fact cannot be read or
+a worked example in `chatbot.json` is wrong or finds nothing. Run `npm run lint`
+before pushing, and raise `version` in `dataset.json` when the facts change.
 
-npm run lint
-npm run build-site
-git add predicates docs
-git commit -m "Update facts"
-git push
-```
+The facts are published with the site, in `data/`: `rewind-interviews.browser.json`
+for [BeingDB WASM](https://github.com/beingdb/beingdb-wasm#the-javascript-api), and
+`manifest.json` with its checksum, version, licence and source commit.
 
-`npm run build-site` compiles `predicates/` with BeingDB, exports it, and
-bundles it with BeingDB WASM into `docs/`. It stops with an error if a fact
-does not parse or a file mixes argument counts, so check its output. GitHub
-Pages publishes `docs/` from `main` a minute or two after the push (Settings >
-Pages: "Deploy from a branch", `main`, `/docs`).
-
-If `beingdb` is not on your `PATH`, give its location with
-`BEINGDB=/path/to/beingdb npm run build-site`; for a BeingDB WASM checkout
-elsewhere, set `BEINGDB_WASM=/path/to/beingdb-wasm`.
-
-To only check that the facts compile, without building the site, run
-`npm run validate`.
-
-### Build the dataset
-
-```bash
-npm install
-BEINGDB=/path/to/beingdb npm run build-dataset
-```
-
-compiles `predicates/` into two files in `dist/dataset/`:
-
-- `rewind-interviews.browser.json`: the facts, for
-  [BeingDB WASM](https://github.com/beingdb/beingdb-wasm#the-javascript-api) to load;
-- `manifest.json`: everything in `dataset.json`, plus the export's checksum and
-  format, its fact and predicate counts, the commit it was built from, and the
-  BeingDB version.
-
-It needs the BeingDB version that the installed `beingdb-wasm` was built from, and
-says which one if yours differs. It fails on a fact BeingDB cannot read. Building
-the same commit again gives identical files.
-
-`npm run check-dataset` checks the two files: that the export matches its checksum
-and manifest, and that the installed `beingdb-wasm` can load it. For a dataset
-elsewhere, add `-- DIR`.
-
-`dataset.json` describes the dataset. Every field is required. Raise `version`
-when you publish changed facts.
-
-| Field | |
-|---|---|
-| `id` | Lower-case letters, digits and hyphens; names the export file |
-| `version` | Three numbers, such as `1.0.0` |
-| `title` | The dataset's name |
-| `license` | The licence of the facts, such as `MIT` |
-| `attribution` | Who or what to credit |
-| `repository` | The repository's `https://` address |
+To build it on your own computer, see
+[beingdb-chatbot](https://github.com/beingdb/beingdb-chatbot#build-on-your-own-computer).
+To only check that the facts compile, run `npm run validate`, which needs
+[BeingDB](https://github.com/beingdb/beingdb/blob/main/docs/installation.md).
 
 ## License
 
