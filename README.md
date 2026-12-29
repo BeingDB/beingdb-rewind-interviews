@@ -21,6 +21,7 @@ with nothing to install. To make a chatbot over your own facts, start from the
 
 ```
 predicates/          the facts: one file per predicate (114 files)
+dataset.json         the dataset's id, version, title, licence and attribution
 config/predicate-declarations.json   argument roles and descriptions for each predicate
 metadata/evidence/   the interview quote behind each fact, per artist
 site/beingdb.json    the browser site's title, description and example queries
@@ -136,3 +137,43 @@ elsewhere, set `BEINGDB_WASM=/path/to/beingdb-wasm`.
 
 To only check that the facts compile, without building the site, run
 `npm run validate`.
+
+### Build the dataset
+
+```bash
+npm install
+BEINGDB=/path/to/beingdb npm run build-dataset
+```
+
+compiles `predicates/` into two files in `dist/dataset/`:
+
+- `rewind-interviews.browser.json`: the facts, for
+  [BeingDB WASM](https://github.com/beingdb/beingdb-wasm#the-javascript-api) to load;
+- `manifest.json`: everything in `dataset.json`, plus the export's checksum and
+  format, its fact and predicate counts, the commit it was built from, and the
+  BeingDB version.
+
+It needs the BeingDB version that the installed `beingdb-wasm` was built from, and
+says which one if yours differs. It fails on a fact BeingDB cannot read. Building
+the same commit again gives identical files.
+
+`npm run check-dataset` checks the two files: that the export matches its checksum
+and manifest, and that the installed `beingdb-wasm` can load it. For a dataset
+elsewhere, add `-- DIR`.
+
+`dataset.json` describes the dataset. Every field is required. Raise `version`
+when you publish changed facts.
+
+| Field | |
+|---|---|
+| `id` | Lower-case letters, digits and hyphens; names the export file |
+| `version` | Three numbers, such as `1.0.0` |
+| `title` | The dataset's name |
+| `license` | The licence of the facts, such as `MIT` |
+| `attribution` | Who or what to credit |
+| `repository` | The repository's `https://` address |
+
+## License
+
+[MIT](LICENSE). The facts, and the quotes in `metadata/evidence/`, are taken
+from interviews in the [REWIND](https://rewind.ac.uk/) archive.

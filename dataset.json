@@ -1,0 +1,8 @@
+{
+  "id": "rewind-interviews",
+  "version": "1.0.0",
+  "title": "REWIND artists' interviews",
+  "license": "MIT",
+  "attribution": "Facts from interviews in the REWIND archive, https://rewind.ac.uk/",
+  "repository": "https://github.com/beingdb/beingdb-rewind-interviews"
+}
