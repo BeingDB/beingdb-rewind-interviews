@@ -128,7 +128,7 @@ for [BeingDB WASM](https://github.com/beingdb/beingdb-wasm#the-javascript-api), 
 `manifest.json` with its checksum, version, licence and source commit.
 
 To build it on your own computer, see
-[beingdb-chatbot](https://github.com/beingdb/beingdb-chatbot#build-on-your-own-computer).
+[beingdb-chatbot](https://github.com/beingdb/beingdb-chatbot/blob/main/docs/development.md).
 To only check that the facts compile, run `npm run validate`, which needs
 [BeingDB](https://github.com/beingdb/beingdb/blob/main/docs/installation.md).
 
