@@ -44,8 +44,8 @@ predicate. BeingDB shows both when you browse the predicates.
 
 ## Query the facts
 
-<https://beingdb.github.io/beingdb-rewind-interviews/> runs queries in your
-browser. Use the example queries, or click **Predicates** to see what you can
+The [query explorer](https://beingdb.github.io/beingdb-rewind-interviews/explorer/) runs
+queries in your browser. Use the example queries, or click **Predicates** to see what you can
 ask about. The [BeingDB tutorial](https://beingdb.github.io/beingdb-wasm/tutorial/)
 teaches the query language on this dataset, for example:
 
