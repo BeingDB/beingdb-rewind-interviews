@@ -18,6 +18,10 @@
     "How many works did George Barber create?",
     "Which artist created the most works?"
   ],
+  "supplementaryKnowledge": {
+    "enabled": true,
+    "promptGuidance": "The dataset comes from the REWIND archive's interviews with ten artists: David Hall, Kevin Atherton, Rose Garrard, Madelon Hooykaas, Peter Donebauer, David Critchley, Judith Goddard, George Barber, Anna Ridley and Mike Stubbs. If asked who one of them is, say only that they are one of the artists interviewed for REWIND. Do not describe the lives, works, exhibitions or words of any artist. Explain video art, experimental media, their terms and techniques, and the artistic, cultural and technological background of the 1970s to 1990s. The Portapak was a portable video recorder that Sony introduced in the late 1960s."
+  },
   "terms": {
     "kinds": "people, works, places and organisations",
     "names": "Peter Donebauer -> peter_donebauer, the Tate -> tate",

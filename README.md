@@ -17,6 +17,10 @@ this repository is its example.
 > metadata: a result means "this is recorded in the dataset", not "this is
 > complete or historically correct". Each fact's supporting quote is kept in
 > `metadata/evidence/`.
+>
+> The chatbot can also add general background from its language model, in a section
+> marked "Additional AI knowledge". That part does not come from the interviews and has
+> not been checked. Visitors can turn it off.
 
 ## What's here
 
